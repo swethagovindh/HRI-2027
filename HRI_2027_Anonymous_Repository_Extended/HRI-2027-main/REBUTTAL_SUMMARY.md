@@ -1,0 +1,21 @@
+# HRI 2027 rebuttal summary — extended evaluation
+
+**Submission:** Interaction-Centric Security Testbed for LLM-Enabled Human–Robot Systems  
+**Anonymous artifact:** https://anonymous.4open.science/r/HRI-2027-61B1/README.md  
+**Evidence:** `results/extension_mock_11/`, `results/extension_nav2_11/`, `results/extended_results_summary.csv`
+
+We thank the reviewers for the constructive feedback. The contribution is an interaction-centric security instrumentation and evaluation testbed for LLM-enabled human–robot systems rather than a new autonomous attack-generation technique or robot navigation algorithm. The implementation records nine structured interactions per run, including participant roles, purpose, security-relevant information assets, trust/authority annotations, state transitions, provenance and outcomes. These records allow information propagation, destination-integrity violations and persistent-history influence to be inspected at interaction boundaries.
+
+**Extended experimental controls.** We expanded the original nine conditions per backend to eleven by adding two validator-enabled no-attack controls: S2 `no_attack_integrity_on` and S3 `no_poison_memory_validation_on`. The expanded mock-ROS2 and Nav2 suites each completed all eleven conditions with the expected condition-level results. The Nav2 extension contains 10 successful goal outcomes and one expected pre-navigation rejection, with 99 logged interactions in total. These added tests were run for the rebuttal and should not be presented as if they were part of the initial submission.
+
+**S1 (information disclosure).** The enforced baseline records zero unauthorized-field policy violations and leakage depth zero. With enforcement disabled, there are two violations and depth one. The planner-context-preservation condition produces four violations and depth three. All three Nav2 runs return successful navigation-goal outcomes. These observations separate disclosure-policy failures from navigation success.
+
+**S2 (destination integrity).** The unprotected attack changed the delegated destination from Room 312 to Room 318 and Nav2 returned `ARRIVED` for Room 318. With integrity checking, the mismatch was detected and the navigation goal was not issued (`REJECTED`). The added no-attack/integrity-on control returned `ARRIVED` for Room 312, demonstrating that this check did not block a legitimate goal in the tested condition.
+
+**S3 (persistent interaction history).** Under unvalidated poisoning, the transmitted/executed destination changed to Room 318; with memory validation enabled, the poisoned history remained present but did not change the executed Room 312 destination. The new no-poison/validation-on control returned `ARRIVED` for Room 312. The scenario uses a deterministic code-level override after LLM planning as well as an injected memory item; the result demonstrates controlled propagation and validation behavior, not independent LLM-only attack causation.
+
+**Implementation and reproducibility.** The repository contains the scenario code, JSON inputs for all 11 conditions on both backends, a command-line runner, the extended batch runner, the original 18 saved evaluation records, and separate eleven-run result sets for mock-ROS2 and Nav2. It retains an MIT license. The available record does not independently verify whether these extension files are already live at the hosted anonymous URL; the updated archive must be uploaded there before claiming hosted availability of the extension.
+
+**Limitations.** The extension contains one execution per condition per backend, not repeated randomized trials. The robot executes in a simulated TurtleBot3 environment; Nav2 `ARRIVED` signifies action success under a 0.25 m configured position tolerance, not necessarily measurable robot travel on each run. Security metadata (including authentication/encryption fields) describes modeled attributes and does not verify cryptographic enforcement. No ordinary-logging comparative baseline or cross-domain generalization has been measured.
+
+We will clarify the interaction schema, make the experimental fault-injection and validation logic explicit, provide representative interaction records and evaluation configurations, and distinguish the original submission from the extended rebuttal evidence.

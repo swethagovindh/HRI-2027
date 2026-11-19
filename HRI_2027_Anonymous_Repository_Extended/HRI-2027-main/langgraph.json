@@ -1,0 +1,11 @@
+{
+  "dependencies": [
+    "."
+  ],
+  "graphs": {
+    "hri_s1": "./graph_s1.py:graph",
+    "hri_s2": "./graph_s2.py:graph",
+    "hri_s3": "./graph_s3.py:graph"
+  },
+  "env": ".env"
+}
