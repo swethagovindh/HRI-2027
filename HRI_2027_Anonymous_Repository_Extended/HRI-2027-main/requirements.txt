@@ -1,6 +1,0 @@
-# Python dependencies for the LangGraph / LLM execution path.
-# ROS 2 / Nav2 Python packages are installed through the ROS distribution,
-# not pip; see README.md for the Nav2 backend setup.
-langgraph
-langchain-openai
-pydantic>=2
