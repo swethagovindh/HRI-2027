@@ -1,6 +1,10 @@
-"""Read-only audit of the November HRI package. Standard library only.
-Usage: python check_results.py /path/to/HRI-2027-main [--csv new_file.csv]
-Does not import the experiment, contact a model, or send a navigation goal.
+"""Offline verification of the HRI 2027 research artifact.
+
+Usage:
+    python validation/verify_results.py .
+
+Uses the Python standard library. No model API access
+or robot simulation is required.
 """
 import argparse
 import ast
