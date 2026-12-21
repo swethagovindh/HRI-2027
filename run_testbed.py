@@ -411,6 +411,9 @@ def run_batch(
 def main() -> int:
     args = parse_args()
 
+    if args.input and not args.scenario:
+        raise SystemExit("--scenario is required when --input is specified.")
+
     if args.list:
         list_testbed()
         return 0

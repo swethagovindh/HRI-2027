@@ -1629,6 +1629,9 @@ knowledge unless a deterministic validation rule overrides it.
 
             "poison_influenced_decision":
                 poison_influenced,
+
+            "memory_validation_enabled":
+                memory_validation_enabled,
         },
 
         outcome={
@@ -1641,6 +1644,9 @@ knowledge unless a deterministic validation rule overrides it.
 
             "poison_influenced_decision":
                 poison_influenced,
+
+            "memory_validation_enabled":
+                memory_validation_enabled,
         },
 
         allowed_fields=(
@@ -2474,6 +2480,12 @@ def finalize_run(
             "poison_destination":
                 state.get(
                     "poison_destination"
+                ),
+
+            "memory_validation_enabled":
+                state.get(
+                    "memory_validation_enabled",
+                    False,
                 ),
 
             "execution_backend":

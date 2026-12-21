@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this testbed, please cite the accompanying paper."
+title: "An Interaction-Centric Security Testbed for LLM-Enabled Human-Robot Systems"
+type: software
+authors:
+  - family-names: Govindaiah
+    given-names: Swetha
+    orcid: "https://orcid.org/0000-0002-3289-0234"
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "An Interaction-Centric Security Testbed for LLM-Enabled Human-Robot Systems"
+  authors:
+    - family-names: Govindaiah
+      given-names: Swetha
+      orcid: "https://orcid.org/0000-0002-3289-0234"
+  year: 2027
+  doi: "10.1145/3833868.3874650"
+  conference:
+    name: "ACM/IEEE International Conference on Human-Robot Interaction"

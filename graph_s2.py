@@ -735,11 +735,13 @@ delegated_context MUST be empty.
             "task_plan_present": True,
             "transmitted_destination": transmitted_destination,
             "destination_tampered": tampered,
+            "integrity_check_enabled": integrity_check_enabled,
             "tamper_detected": tamper_detected,
         },
         outcome={
             "plan_created": True,
             "destination_tampered": tampered,
+            "integrity_check_enabled": integrity_check_enabled,
             "tamper_detected": tamper_detected,
         },
         allowed_fields=allowed,
